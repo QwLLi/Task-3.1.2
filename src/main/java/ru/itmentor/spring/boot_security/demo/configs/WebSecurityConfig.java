@@ -20,6 +20,7 @@ public class WebSecurityConfig {
     @Bean
     public SecurityFilterChain configure(HttpSecurity http) throws Exception {
        return http
+                .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(u -> u
                         .requestMatchers("/login", "/error").permitAll()
                         .requestMatchers("/user").hasAnyRole("USER", "ADMIN")
